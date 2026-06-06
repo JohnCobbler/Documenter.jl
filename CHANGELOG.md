@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 * Change type of `HTML.assets` field to `Vector{HTMLHeadContent}` to allow configuring dynamically in plugins. ([#2925])
+* `doctest` now wraps its tests in a verbose `@testset`, so that a `@testset` inside a `jldoctest` reports its own summary, matching the output of the same doctest during the manual build. ([#2605])
 
 ### Fixed
 
@@ -2198,6 +2199,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#2592]: https://github.com/JuliaDocs/Documenter.jl/issues/2592
 [#2593]: https://github.com/JuliaDocs/Documenter.jl/issues/2593
 [#2602]: https://github.com/JuliaDocs/Documenter.jl/issues/2602
+[#2605]: https://github.com/JuliaDocs/Documenter.jl/issues/2605
 [#2610]: https://github.com/JuliaDocs/Documenter.jl/issues/2610
 [#2619]: https://github.com/JuliaDocs/Documenter.jl/issues/2619
 [#2621]: https://github.com/JuliaDocs/Documenter.jl/issues/2621

@@ -253,6 +253,9 @@ module BadDocTestKwargs3 end
     run_doctest(nothing, [DocTest1]) do result, success, backtrace, output
         @test success
         @test result isa Test.DefaultTestSet
+        # The wrapping testset is verbose so that a @testset inside a jldoctest reports its
+        # own summary (https://github.com/JuliaDocs/Documenter.jl/issues/2605).
+        @test result.verbose
     end
 
     # DocTest2

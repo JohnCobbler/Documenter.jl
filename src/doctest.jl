@@ -106,7 +106,9 @@ function doctest(
             end
         end
     end
-    return @testset "$testset" begin
+    # verbose = true so that any @testset inside a jldoctest reports its own summary,
+    # matching the output users get when the same doctest runs during the manual build.
+    return @testset verbose = true "$testset" begin
         @test all_doctests()
     end
 end
