@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 * Fixed headers hidden by the navbar. ([#2905])
 * Tightened `@ref` classification so references are matched more consistently by syntax, with header labels still taking precedence over docstrings and mistaken header/id references less likely to resolve as docstrings. ([#2678])
+* `h6` headings are no longer forced to uppercase in the `documenter-dark` theme, matching the light theme. ([#2129])
 
 ## Version [v1.17.0] - 2026-02-20
 
@@ -2073,6 +2074,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#2103]: https://github.com/JuliaDocs/Documenter.jl/issues/2103
 [#2114]: https://github.com/JuliaDocs/Documenter.jl/issues/2114
 [#2128]: https://github.com/JuliaDocs/Documenter.jl/issues/2128
+[#2129]: https://github.com/JuliaDocs/Documenter.jl/issues/2129
 [#2130]: https://github.com/JuliaDocs/Documenter.jl/issues/2130
 [#2134]: https://github.com/JuliaDocs/Documenter.jl/issues/2134
 [#2141]: https://github.com/JuliaDocs/Documenter.jl/issues/2141
