@@ -28,6 +28,9 @@ Implicit link to a non-existent docstring: [`foobar`](@ref).
 Explicit link to a non-existent docstring: [docstring link](@ref Main.foobar).
 Explicit link to a non-existent docstring with backticks: [docstring code link](@ref `Main.foobar`).
 
+Link to a documented but not included binding: [`DocsReferencingMain.documented_not_included`](@ref).
+Link to an unexported documented but not included binding: [`DocsReferencingMain.unexported_documented`](@ref).
+
 Conflicting header/docstring label: [conflict link](@ref DocsReferencingMain.g).
 Conflicting header/docstring label with backticks: [conflict docs link](@ref `DocsReferencingMain.g`).
 

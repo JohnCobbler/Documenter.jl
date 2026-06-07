@@ -477,12 +477,36 @@ function docsxref(node::MarkdownAST.Node, code, meta, page, doc, errors)
                     push!(errors, msg)
                 end
             else
-                msg = "No docstring found in doc for binding `$(binding.mod).$(binding.var)`."
+                msg = nodocs_error_message(binding)
                 push!(errors, msg)
             end
         end
     end
     return
+end
+
+# Builds the error message for an `@ref` that names a binding for which no
+# linkable docstring is included in the document. The three cases the message
+# distinguishes are: no docstring exists in the source at all, a docstring
+# exists but is not included in any `@docs`/`@autodocs` block, and the binding
+# is not even defined in the referenced module.
+function nodocs_error_message(binding)
+    bindingname = "`$(binding.mod).$(binding.var)`"
+    apistatus = DocSystem.APIStatus(binding)
+    if !apistatus.isdefined
+        return "No docstring found in doc for binding $bindingname (the binding is not defined in `$(binding.mod)`)."
+    end
+    if isempty(DocSystem.getdocs(binding))
+        return "No docstring found in doc for binding $bindingname (no docstring is attached to the binding in the source)."
+    end
+    detail = if apistatus.isexported
+        "but it is not included in any `@docs` or `@autodocs` block"
+    elseif apistatus.ispublic
+        "but it is not included in any `@docs` or `@autodocs` block (the binding is public but not exported, so it is not picked up by `@autodocs` blocks before Documenter 1.9.0)"
+    else
+        "but it is not included in any `@docs` or `@autodocs` block (the binding is not exported, so an `@autodocs` block only picks it up with `Public = false`)"
+    end
+    return "No docstring found in doc for binding $bindingname: a docstring exists in the source, $detail."
 end
 
 function find_docref(code, mod, page, doc)

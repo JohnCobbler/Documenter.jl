@@ -12,7 +12,7 @@ isdefined(Main, :Documenter) || @eval Main import Documenter
 isdefined(Main, :AbstractSelector) || @eval Main using Documenter.Selectors: AbstractSelector
 
 isdefined(Main, :DocsReferencingMain) || @eval Main module DocsReferencingMain
-    export f, g
+    export f, g, documented_not_included
 
     """This is the function `f`.
 
@@ -32,6 +32,18 @@ isdefined(Main, :DocsReferencingMain) || @eval Main module DocsReferencingMain
     See also [`f`](@ref).
     """
     g(x) = x
+
+    """This is the function `documented_not_included`.
+
+    It has a docstring in the source but is never placed in a `@docs` block.
+    """
+    documented_not_included(x) = x
+
+    """This is the function `unexported_documented`.
+
+    It is documented but neither exported nor included in a `@docs` block.
+    """
+    unexported_documented(x) = x
 end
 
 
@@ -64,7 +76,7 @@ end
         output,
         """
         ┌ Warning: Cannot resolve @ref for md"[`AbstractSelector`](@ref)" in docsxref/src/index.md.
-        │ - No docstring found in doc for binding `Main.DocsReferencingMain.AbstractSelector`.
+        │ - No docstring found in doc for binding `Main.DocsReferencingMain.AbstractSelector` (the binding is not defined in `Main.DocsReferencingMain`).
         │ - Fallback resolution in Main for `AbstractSelector` -> `Documenter.Selectors.AbstractSelector` is only allowed for fully qualified names
         """
     )
@@ -125,21 +137,40 @@ end
         output,
         """
         ┌ Warning: Cannot resolve @ref for md"[`foobar`](@ref)" in docsxref/src/index.md.
-        │ - No docstring found in doc for binding `Main.foobar`.
+        │ - No docstring found in doc for binding `Main.foobar` (the binding is not defined in `Main`).
         """
     )
     @test contains(
         output,
         """
         ┌ Warning: Cannot resolve @ref for md"[docstring link](@ref Main.foobar)" in docsxref/src/index.md.
-        │ - No docstring found in doc for binding `Main.foobar`.
+        │ - No docstring found in doc for binding `Main.foobar` (the binding is not defined in `Main`).
         """
     )
     @test contains(
         output,
         """
         ┌ Warning: Cannot resolve @ref for md"[docstring code link](@ref `Main.foobar`)" in docsxref/src/index.md.
-        │ - No docstring found in doc for binding `Main.foobar`.
+        │ - No docstring found in doc for binding `Main.foobar` (the binding is not defined in `Main`).
+        """
+    )
+
+    # An exported binding with a source docstring that is not included in any
+    # `@docs` block reports that the docstring exists but is not included.
+    @test contains(
+        output,
+        """
+        ┌ Warning: Cannot resolve @ref for md"[`DocsReferencingMain.documented_not_included`](@ref)" in docsxref/src/index.md.
+        │ - No docstring found in doc for binding `Main.DocsReferencingMain.documented_not_included`: a docstring exists in the source, but it is not included in any `@docs` or `@autodocs` block.
+        """
+    )
+    # An unexported documented binding additionally points out that `@autodocs`
+    # only picks it up with `Public = false`.
+    @test contains(
+        output,
+        """
+        ┌ Warning: Cannot resolve @ref for md"[`DocsReferencingMain.unexported_documented`](@ref)" in docsxref/src/index.md.
+        │ - No docstring found in doc for binding `Main.DocsReferencingMain.unexported_documented`: a docstring exists in the source, but it is not included in any `@docs` or `@autodocs` block (the binding is not exported, so an `@autodocs` block only picks it up with `Public = false`).
         """
     )
 

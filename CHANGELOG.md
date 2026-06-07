@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+* The "No docstring found" error for an unresolved `@ref` now explains why: whether no docstring exists in the source, a docstring exists but is not included in any `@docs`/`@autodocs` block, or the binding is not defined. ([#2334])
 * Change type of `HTML.assets` field to `Vector{HTMLHeadContent}` to allow configuring dynamically in plugins. ([#2925])
 
 ### Fixed
@@ -2133,6 +2134,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#2327]: https://github.com/JuliaDocs/Documenter.jl/issues/2327
 [#2329]: https://github.com/JuliaDocs/Documenter.jl/issues/2329
 [#2330]: https://github.com/JuliaDocs/Documenter.jl/issues/2330
+[#2334]: https://github.com/JuliaDocs/Documenter.jl/issues/2334
 [#2335]: https://github.com/JuliaDocs/Documenter.jl/issues/2335
 [#2337]: https://github.com/JuliaDocs/Documenter.jl/issues/2337
 [#2339]: https://github.com/JuliaDocs/Documenter.jl/issues/2339
