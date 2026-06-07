@@ -420,17 +420,37 @@ function namedxref(node::MarkdownAST.Node, slug, meta, page, doc, errors)
     # Add the link to list of local uncheck links.
     doc.internal.locallinks[node.element] = node.element.destination
     # Error checking: `slug` should exist and be unique.
-    # TODO: handle non-unique slugs.
     if anchor_isunique(headers, slug)
         # Replace the `@ref` url with a path to the referenced header.
         anchor = Documenter.anchor(headers, slug)
         pagekey = relpath(anchor.file, doc.user.build)
         page = doc.blueprint.pages[pagekey]
         node.element = Documenter.PageLink(page, anchor_label(anchor))
-    else
-        push!(errors, "Header with slug '$slug' is not unique in $(Documenter.locrepr(doc, page)).")
+    elseif anchor_exists(headers, slug)
+        # The slug exists but is declared by more than one header, so this
+        # `@ref` is ambiguous. List the declaring pages so the author can find
+        # them. (A non-existent slug is already reported above.)
+        push!(errors, ambiguous_slug_message(slug, headers, doc))
     end
     return
+end
+
+# Builds the error message for an ambiguous header `@ref`, listing the source
+# pages that declare a header with the conflicting slug.
+function ambiguous_slug_message(slug, headers, doc)
+    pages = String[]
+    for (file, anchors) in headers.map[slug], _ in anchors
+        pagekey = relpath(file, doc.user.build)
+        page = get(doc.blueprint.pages, pagekey, nothing)
+        push!(pages, page === nothing ? pagekey : Documenter.locrepr(doc, page))
+    end
+    sort!(pages)
+    return string(
+        "Header with slug '$slug' is ambiguous: it is declared by more than one header, ",
+        "so this `@ref` cannot be resolved. It is declared in:\n",
+        join(("  - $page" for page in pages), "\n"),
+        "\nGive the headers distinct titles, or assign an explicit `@id` and reference that.",
+    )
 end
 
 # Cross referencing docstrings.

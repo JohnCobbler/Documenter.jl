@@ -31,6 +31,8 @@ Explicit link to a non-existent docstring with backticks: [docstring code link](
 Conflicting header/docstring label: [conflict link](@ref DocsReferencingMain.g).
 Conflicting header/docstring label with backticks: [conflict docs link](@ref `DocsReferencingMain.g`).
 
+Link to a header whose slug is declared on more than one page: [Ambiguous slug](@ref).
+
 ## API
 
 ## [API reference](@id api-reference)
@@ -48,6 +50,10 @@ Documenter.hide
 ## Two words
 
 Something
+
+## Ambiguous slug
+
+Declared here and also on the second page.
 
 ## [Header/docstring conflict](@id DocsReferencingMain.g)
 

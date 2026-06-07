@@ -121,6 +121,23 @@ end
         """
     )
 
+    # A slug declared by headers on more than one page is ambiguous. The error
+    # lists every declaring page and suggests using an explicit `@id`.
+    @test contains(
+        output,
+        """
+        ┌ Warning: Cannot resolve @ref for md"[Ambiguous slug](@ref)" in docsxref/src/index.md.
+        │ - Header with slug 'Ambiguous-slug' is ambiguous: it is declared by more than one header, so this `@ref` cannot be resolved. It is declared in:
+        │   - docsxref/src/index.md
+        │   - docsxref/src/page.md
+        │ Give the headers distinct titles, or assign an explicit `@id` and reference that.
+        """
+    )
+    # A non-existent slug reports only that it does not exist, not that it is
+    # ambiguous.
+    @test !contains(output, "Header with slug 'header' is ambiguous")
+    @test !contains(output, "Header with slug 'missing-header-id' is ambiguous")
+
     @test contains(
         output,
         """

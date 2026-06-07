@@ -11,10 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+* The error for an ambiguous header `@ref` now lists every page that declares the conflicting slug and suggests assigning an explicit `@id`, instead of just reporting that the slug "is not unique". ([#2843])
 * Change type of `HTML.assets` field to `Vector{HTMLHeadContent}` to allow configuring dynamically in plugins. ([#2925])
 
 ### Fixed
 
+* A header `@ref` to a slug that does not exist is no longer also reported as not unique. ([#2843])
 * Fixed headers hidden by the navbar. ([#2905])
 * Tightened `@ref` classification so references are matched more consistently by syntax, with header labels still taking precedence over docstrings and mistaken header/id references less likely to resolve as docstrings. ([#2678])
 
@@ -2269,6 +2271,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#2836]: https://github.com/JuliaDocs/Documenter.jl/issues/2836
 [#2839]: https://github.com/JuliaDocs/Documenter.jl/issues/2839
 [#2842]: https://github.com/JuliaDocs/Documenter.jl/issues/2842
+[#2843]: https://github.com/JuliaDocs/Documenter.jl/issues/2843
 [#2844]: https://github.com/JuliaDocs/Documenter.jl/issues/2844
 [#2849]: https://github.com/JuliaDocs/Documenter.jl/issues/2849
 [#2854]: https://github.com/JuliaDocs/Documenter.jl/issues/2854
